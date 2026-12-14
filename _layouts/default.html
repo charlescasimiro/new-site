@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | Charles Casimiro Cavalcante</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="author" content="Charles Casimiro Cavalcante">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/academic.css">
+</head>
+<body data-section="{{ page.section }}">
+  {% include header.html %}
+  <main class="page">
+{{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

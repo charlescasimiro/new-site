@@ -1,0 +1,99 @@
+/* ==========================================================
+   Estilo acadêmico — Charles Casimiro Cavalcante
+   Para mudar a cor de destaque, altere apenas --accent.
+   ========================================================== */
+:root {
+  --accent: #1f4e79;        /* azul escuro (links, títulos) */
+  --accent-soft: #e8eef5;   /* fundo suave para destaques */
+  --text: #222;
+  --muted: #5f6b76;
+  --rule: #d9dee3;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0; color: var(--text); background: #fff;
+  font-family: var(--serif); line-height: 1.6;
+}
+.wrap, .page { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Cabeçalho ---------- */
+.site-header { border-bottom: 1px solid var(--rule); padding: 1.4rem 0 0; margin-bottom: 2rem; }
+.site-name { display: block; font-size: 1.7rem; color: var(--text); font-weight: 600; letter-spacing: .01em; }
+.site-name:hover { text-decoration: none; }
+.site-tagline { display: block; color: var(--muted); font-family: var(--sans); font-size: .85rem; margin-top: .15rem; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin-top: 1rem; font-family: var(--sans); font-size: .9rem; }
+.site-nav a { color: var(--muted); padding: .35rem 0 .55rem; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--accent); text-decoration: none; }
+.site-nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- Títulos ---------- */
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; color: var(--text); }
+h1 { font-size: 1.45rem; margin: 2.4rem 0 .9rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+h2 { font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
+h3 { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+h4 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
+.page > h1:first-child, .page > :first-child { margin-top: 0; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* ---------- Listas (publicações, alunos, etc.) ---------- */
+ul, ol { padding-left: 1.4rem; }
+li { margin-bottom: .55rem; }
+ol.pubs li::marker, ol li::marker { color: var(--muted); font-family: var(--sans); font-size: .85em; }
+
+/* ---------- Navegação interna da página ---------- */
+.toc { font-family: var(--sans); font-size: .88rem; background: var(--accent-soft);
+       padding: .6rem .9rem; border-radius: 4px; margin: 0 0 1.5rem; }
+.toc a { white-space: nowrap; }
+
+/* ---------- Figuras ---------- */
+img { max-width: 100%; height: auto; }
+.left  { float: left;  margin: .3rem 1.4rem .8rem 0; }
+.right { float: right; margin: .3rem 0 .8rem 1.4rem; }
+.center { display: block; text-align: center; margin: 1rem auto; }
+.figure-wide { display: block; margin: 0 auto 1.5rem; }
+h1, h2, hr { clear: both; }
+iframe { max-width: 100%; border: 0; }
+
+/* ---------- Página inicial ---------- */
+.profile { display: flex; gap: 1.8rem; align-items: flex-start; margin-bottom: 1.5rem; }
+.profile img { width: 190px; border-radius: 4px; flex-shrink: 0; }
+.profile h1 { border: 0; margin: 0 0 .2rem; padding: 0; font-size: 1.6rem; }
+.profile .role { font-size: 1.05rem; margin: 0 0 .6rem; }
+.profile .affil { color: var(--muted); margin: 0 0 .8rem; line-height: 1.45; }
+.profile .contact { font-family: var(--sans); font-size: .88rem; margin: 0; }
+.links { font-family: var(--sans); font-size: .88rem; display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: 0 0 1.8rem; }
+.links a { border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .55rem; }
+.links a:hover { background: var(--accent-soft); text-decoration: none; }
+
+/* ---------- Rodapé ---------- */
+.site-footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1rem 0 2rem;
+               color: var(--muted); font-family: var(--sans); font-size: .8rem; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .profile { flex-direction: column; }
+  .profile img { width: 150px; }
+  .left, .right { float: none; display: block; margin: .5rem auto 1rem; }
+}
+
+/* ---------- Impressão ---------- */
+@media print {
+  .site-nav, .site-footer script { display: none; }
+  a { color: var(--text); }
+}
+
+/* Parágrafos com figura flutuante (capas de livros) não "vazam" para o próximo */
+p { display: flow-root; }
+
+/* Ajustes finos */
+.figure-wide { max-width: 40rem; width: 100%; }
+.crumb { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: 0 0 1rem; }
+.site-name { line-height: 1.25; }

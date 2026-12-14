@@ -1,0 +1,17 @@
+<!-- Rodapé: editar AQUI vale para todas as páginas -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; Charles Casimiro Cavalcante &middot; <a href="mailto:charles@ufc.br">charles@ufc.br</a>
+    &middot; Last updated {{ site.time | date: "%B %Y" }}</p>
+  </div>
+</footer>
+<script>
+  // Destaca no menu a seção da página atual (definida por "section:" no topo de cada arquivo)
+  (function () {
+    var s = document.body.getAttribute('data-section');
+    var links = document.querySelectorAll('.site-nav a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-section') === s) links[i].className = 'active';
+    }
+  })();
+</script>
