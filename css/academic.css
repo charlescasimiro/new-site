@@ -97,3 +97,21 @@ p { display: flow-root; }
 .figure-wide { max-width: 40rem; width: 100%; }
 .crumb { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: 0 0 1rem; }
 .site-name { line-height: 1.25; }
+
+/* ---------- Ilustrações ---------- */
+.illus { float: right; width: 300px; margin: .2rem 0 1rem 1.6rem; }
+.illus img { width: 100%; display: block; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; margin: .8rem 0 1.8rem; }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.card { display: block; border: 1px solid var(--rule); border-radius: 6px; padding: .6rem .6rem .7rem; background: #fff; transition: box-shadow .15s, border-color .15s; }
+.card:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 2px 10px rgba(31,78,121,.12); }
+.card img { width: 100%; display: block; }
+.card-title { display: block; margin-top: .4rem; font-family: var(--sans); font-size: .88rem; color: var(--accent); text-align: center; }
+@media (max-width: 640px) {
+  .illus { float: none; width: 100%; margin: 0 0 1rem; }
+  .cards-3 { grid-template-columns: 1fr; }
+}
+
+/* A ilustração das disciplinas fica ao lado dos subtítulos */
+h2 { clear: none; }
+.illus + h2, .illus ~ h2 { clear: none; }
